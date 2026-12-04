@@ -38,6 +38,7 @@ except ImportError: # if it's not there locally, try the wxPython lib.
 
 import psysmon
 import psysmon.core.preferences_manager as psy_pm
+import psysmon.gui.util as gui_util
 from operator import itemgetter
 import wx.lib.mixins.listctrl as listmix
 
@@ -149,18 +150,29 @@ class Field(wx.Panel):
             self.controlElement.SetToolTip(self.pref_item.tool_tip)
         self.sizer.Add(controlElement, pos=(0,1), flag=wx.EXPAND|wx.ALL, border=2)
         self.sizer.AddGrowableCol(1)
-        
+
+        non_input = (wx.Button, wx.BitmapButton, wx.ToggleButton, wx.CheckBox)
+        if not isinstance(controlElement, non_input):
+            controlElement.Bind(wx.EVT_SET_FOCUS, self.on_focus)
+            for inner_attr in ('_textctrl', 'textControl'):
+                inner = getattr(controlElement, inner_attr, None)
+                if inner is not None and hasattr(inner, 'Bind'):
+                    inner.Bind(wx.EVT_SET_FOCUS, self.on_focus)
+
 
     def onValueChange(self, event):
         self.setPrefValue()
         self.call_hook('on_value_change')
 
     def on_focus(self, event):
-        toplevel = self.GetTopLevelParent()
-        try:
-            toplevel.deactivate_accelerator_table()
-        except AttributeError:
-            pass
+        target = event.GetWindow() if hasattr(event, 'GetWindow') else event.GetEventObject()
+        non_input = (wx.Button, wx.BitmapButton, wx.ToggleButton, wx.CheckBox)
+        frame = gui_util.find_docking_frame(self)
+        if frame is not None:
+            if isinstance(target, non_input):
+                frame.activate_accelerator_table()
+            else:
+                frame.deactivate_accelerator_table()
         event.ResumePropagation(1)
         event.Skip()
 
@@ -410,6 +422,14 @@ class StaticBoxContainer(wx.Panel):
         self.sizer.Add(field, pos = (len(self), 0), flag=wx.EXPAND)
 
         self.actionFieldList.append(field)
+        field.Bind(wx.EVT_SET_FOCUS, self._on_action_field_focus)
+
+
+    def _on_action_field_focus(self, event):
+        frame = gui_util.find_docking_frame(self)
+        if frame is not None:
+            frame.activate_accelerator_table()
+        event.Skip()
 
 
 
@@ -652,6 +672,7 @@ class FloatSpinField(Field):
 
         # Bind the events.
         self.Bind(FS.EVT_FLOATSPIN, self.onValueChange, self.controlElement)
+        gui_util.extend_floatspin_valid_keycodes(self.controlElement)
 
 
 

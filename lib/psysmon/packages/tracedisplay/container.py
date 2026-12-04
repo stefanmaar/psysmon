@@ -244,20 +244,34 @@ class TdDatetimeInfo(wx.Panel):
 
         self.SetBackgroundColour(bgColor)
 
+        gui_util.extend_floatspin_valid_keycodes(self.durationFloatSpin)
+
         self.Bind(floatspin.EVT_FLOATSPIN,
                   self.onDurationFloatSpin,
                   self.durationFloatSpin)
         self.Bind(wx.EVT_BUTTON, self.onStartTimeGo, self.startTimeGoButton)
         self.durationFloatSpin.Bind(wx.EVT_CHILD_FOCUS, self.on_focus)
-        self.startTimeGoButton.Bind(wx.EVT_CHILD_FOCUS, self.on_focus)
+        self.durationFloatSpin.Bind(wx.EVT_SET_FOCUS, self.on_focus)
+        duration_textctrl = getattr(self.durationFloatSpin, '_textctrl', None)
+        if duration_textctrl is not None and hasattr(duration_textctrl, 'Bind'):
+            duration_textctrl.Bind(wx.EVT_SET_FOCUS, self.on_focus)
+        self.startTimeGoButton.Bind(wx.EVT_SET_FOCUS, self.on_button_focus)
         self.startDatePicker.Bind(wx.EVT_SET_FOCUS, self.on_focus)
         self.startTimePicker.Bind(wx.EVT_SET_FOCUS, self.on_focus)
-        
+
 
     def on_focus(self, event):
-        toplevel = self.GetTopLevelParent()
-        toplevel.deactivate_accelerator_table()
+        frame = gui_util.find_docking_frame(self)
+        if frame is not None:
+            frame.deactivate_accelerator_table()
         event.ResumePropagation(1)
+        event.Skip()
+
+
+    def on_button_focus(self, event):
+        frame = gui_util.find_docking_frame(self)
+        if frame is not None:
+            frame.activate_accelerator_table()
         event.Skip()
         
     def onStartTimePicker(self, event):

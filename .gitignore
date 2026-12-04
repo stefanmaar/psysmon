@@ -4,8 +4,9 @@
 # Ignore temporary files.
 *.bak
 
-# Ignore the tmp folder.
+# Ignore folders:
 /tmp/
+/log/
 
 # Ignore the data folder.
 /data/

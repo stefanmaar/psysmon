@@ -28,6 +28,7 @@ except Exception:
 import wx
 
 import psysmon
+import psysmon.gui.util as gui_util
 
 
 class PlotPanel(wx.Panel):
@@ -78,7 +79,7 @@ class PlotPanel(wx.Panel):
         #self.canvas.Bind(wx.EVT_KEY_UP, self.on_key_up)
         #self.Bind(wx.EVT_KEY_UP, self.on_key_up)
         #self.Bind(wx.EVT_LEFT_DOWN, self.on_left_down)
-        #self.canvas.Bind(wx.EVT_LEFT_DOWN, self.on_left_down)
+        self.canvas.Bind(wx.EVT_LEFT_DOWN, self.on_canvas_left_down)
 
 
     @property
@@ -120,6 +121,18 @@ class PlotPanel(wx.Panel):
     def on_left_down(self, event):
         self.logger.debug("on_left_down in plot_panel %s. event: %s", self.name, event)
         event.ResumePropagation(30)
+        event.Skip()
+
+    def on_canvas_left_down(self, event):
+        ''' Move keyboard focus back to the plot canvas when clicking a trace
+        so open preference edits commit (via OnKillFocus) and seismogram
+        navigation shortcuts resume immediately.
+        '''
+        if wx.Window.FindFocus() is not self.canvas and self.canvas.CanAcceptFocus():
+            self.canvas.SetFocus()
+        frame = gui_util.find_docking_frame(self)
+        if frame is not None:
+            frame.activate_accelerator_table()
         event.Skip()
 
 
@@ -230,7 +243,9 @@ class ViewAnnotationPanel(wx.Panel):
         ''' Handle mouse clicks in the annotation area.
         '''
         self.GetParent().SetFocus()
-        self.GetTopLevelParent().activate_accelerator_table()
+        frame = gui_util.find_docking_frame(self)
+        if frame is not None:
+            frame.activate_accelerator_table()
 
     def on_mouse_down_label(self, event):
         ''' Handle mouse clicks in the annotation area label.

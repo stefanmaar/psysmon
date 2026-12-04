@@ -22,6 +22,10 @@ import operator as op
 import re
 
 import wx
+try:
+    import wx.adv as wx_adv
+except ImportError:
+    wx_adv = None
 import wx.lib.agw.ribbon as ribbon
 
 import psysmon
@@ -29,6 +33,52 @@ import psysmon.core
 import psysmon.gui.view as psy_view
 import psysmon.gui.view.viewport
 import psysmon.gui.shortcut as psy_shortcut
+
+
+_NON_INPUT_WIDGET_TYPES = tuple(
+    t for t in (
+        getattr(wx, 'Button', None),
+        getattr(wx, 'BitmapButton', None),
+        getattr(wx, 'ToggleButton', None),
+        getattr(wx, 'StaticText', None),
+        getattr(wx, 'CheckBox', None),
+    ) if t is not None
+)
+
+_EDITABLE_WIDGET_TYPES = tuple(
+    t for t in (
+        getattr(wx, 'TextCtrl', None),
+        getattr(wx, 'SearchCtrl', None),
+        getattr(wx, 'SpinCtrl', None),
+        getattr(wx, 'SpinCtrlDouble', None),
+        getattr(wx, 'ComboBox', None),
+        getattr(wx_adv, 'DatePickerCtrl', None) if wx_adv is not None else None,
+        getattr(wx_adv, 'TimePickerCtrl', None) if wx_adv is not None else None,
+    ) if t is not None
+)
+
+_LIST_WIDGET_TYPES = tuple(
+    t for t in (
+        getattr(wx, 'Choice', None),
+        getattr(wx, 'ListBox', None),
+        getattr(wx, 'ListCtrl', None),
+        getattr(wx, 'CheckListBox', None),
+        getattr(wx, 'TreeCtrl', None),
+    ) if t is not None
+)
+
+_EDITABLE_CLASS_TERMS = (
+    'FloatTextCtrl',
+    'FloatSpin',
+    'IntCtrl',
+    'TimeCtrl',
+    'Masked',
+    'Picker',
+    'Spin',
+    'TextCtrl',
+    'Combo',
+    'Date',
+)
 
 
 class DockingFrame(wx.Frame):
@@ -98,13 +148,18 @@ class DockingFrame(wx.Frame):
                                         description = 'The matplotlib motion_notify_event in the view axes.')
 
 
+        self.accelerator_table = None
+        self._accelerator_table_active = False
+
         self.Bind(wx.EVT_SET_FOCUS, self.on_set_focus)
         self.Bind(wx.EVT_KEY_DOWN, self.on_key_down)
+        self.Bind(wx.EVT_CHAR_HOOK, self._on_docking_char_hook)
 
-        
+
     def on_set_focus(self, event):
         self.logger.debug("on_set_focus in docking frame. event: %s", event)
-        self.activate_accelerator_table()
+        if not self.is_input_control_focused():
+            self.activate_accelerator_table()
         event.ResumePropagation(30)
         event.Skip()
 
@@ -114,11 +169,113 @@ class DockingFrame(wx.Frame):
         event.ResumePropagation(30)
         event.Skip()
 
+
+    def is_input_control_focused(self, include_list_controls = False):
+        ''' Return True if keyboard focus is currently inside an editable
+        preference/input widget (or, when include_list_controls is True, a
+        list/choice/tree control). Action buttons and static text return False.
+        '''
+        focused = wx.Window.FindFocus()
+        if focused is None:
+            return False
+
+        if _NON_INPUT_WIDGET_TYPES and isinstance(focused, _NON_INPUT_WIDGET_TYPES):
+            return False
+
+        candidates = [focused]
+        get_parent = getattr(focused, 'GetParent', None)
+        if callable(get_parent):
+            try:
+                parent = get_parent()
+            except Exception:
+                parent = None
+            if parent is not None:
+                candidates.append(parent)
+
+        for win in candidates:
+            if _NON_INPUT_WIDGET_TYPES and isinstance(win, _NON_INPUT_WIDGET_TYPES):
+                continue
+            if _EDITABLE_WIDGET_TYPES and isinstance(win, _EDITABLE_WIDGET_TYPES):
+                return True
+            if include_list_controls and _LIST_WIDGET_TYPES and isinstance(win, _LIST_WIDGET_TYPES):
+                return True
+            class_name = win.__class__.__name__
+            if any(term in class_name for term in _EDITABLE_CLASS_TERMS):
+                return True
+
+        return False
+
+
+    def _is_panel_toggle_chord(self, event):
+        ''' Return True only for intentional dock/view toggle chords
+        (e.g. Alt+R, Alt+D, Alt+Z, Ctrl+R, Ctrl+D, Ctrl+S, Ctrl+E, Ctrl+P)
+        that should still reach the MenuBar while a preference field has focus.
+        '''
+        key_code = event.GetKeyCode()
+        if ord('a') <= key_code <= ord('z'):
+            upper_code = key_code - 32
+        elif ord('A') <= key_code <= ord('Z'):
+            upper_code = key_code
+        else:
+            return False
+
+        cmd_down = event.CmdDown() if hasattr(event, 'CmdDown') else False
+        ctrl_down = event.ControlDown() or cmd_down
+        alt_down = event.AltDown()
+        shift_down = event.ShiftDown()
+
+        # Never treat AltGr (Ctrl+Alt combined on European keyboards) as a toggle chord.
+        if ctrl_down and alt_down:
+            return False
+
+        # Pure Alt+<A-Z> toggles preference docks (e.g. Alt+R, Alt+D, Alt+S, Alt+E, Alt+Z).
+        if alt_down and not shift_down:
+            return True
+
+        # Pure Ctrl+<A-Z> toggles views, excluding standard text-editing shortcuts.
+        text_edit_keys = (ord('A'), ord('C'), ord('V'), ord('X'), ord('Z'), ord('Y'))
+        if ctrl_down and not shift_down and upper_code not in text_edit_keys:
+            return True
+
+        return False
+
+
+    def _on_docking_char_hook(self, event):
+        ''' Intercept key events before AcceleratorTable and MenuBar dispatch
+        so focused input widgets receive arrow keys, +/-, Space, and text keys
+        natively on wxGTK3.
+        '''
+        key_code = event.GetKeyCode()
+        is_list_nav_key = key_code in (wx.WXK_UP, wx.WXK_DOWN, wx.WXK_SPACE)
+
+        if self.is_input_control_focused(include_list_controls = is_list_nav_key):
+            self.deactivate_accelerator_table()
+            if self._is_panel_toggle_chord(event):
+                event.Skip()
+            elif hasattr(event, 'DoAllowNextEvent'):
+                event.Skip(False)
+                event.DoAllowNextEvent()
+            else:
+                event.Skip()
+            return
+
+        self.activate_accelerator_table()
+        event.Skip()
+
+
     def deactivate_accelerator_table(self):
-        self.SetAcceleratorTable(wx.NullAcceleratorTable)
+        if getattr(self, '_accelerator_table_active', True):
+            self.SetAcceleratorTable(wx.NullAcceleratorTable)
+            self._accelerator_table_active = False
+
 
     def activate_accelerator_table(self):
-        self.SetAcceleratorTable(self.accelerator_table)
+        accel = getattr(self, 'accelerator_table', None)
+        if accel is None:
+            return
+        if not getattr(self, '_accelerator_table_active', False):
+            self.SetAcceleratorTable(accel)
+            self._accelerator_table_active = True
         
 
     def init_viewport(self):
@@ -244,8 +401,16 @@ class DockingFrame(wx.Frame):
                                                                      accel_string)
                 self.logger.debug(log_msg)
                 accel_id = wx.NewId()
+                accel_upper = accel_string.upper()
+                is_vertical_nav = ('UP' in accel_upper or 'DOWN' in accel_upper)
+
+                def _guarded_handler(evt, _handler = handler, _include_list = is_vertical_nav):
+                    if self.is_input_control_focused(include_list_controls = _include_list):
+                        return
+                    _handler(evt)
+
                 self.Bind(wx.EVT_MENU,
-                          handler,
+                          _guarded_handler,
                           id = accel_id)
                 entry = wx.AcceleratorEntry(cmd = accel_id)
                 entry.FromString(accel_string)
@@ -270,6 +435,7 @@ class DockingFrame(wx.Frame):
         accel = wx.AcceleratorTable(entries)
         self.SetAcceleratorTable(accel)
         self.accelerator_table = accel
+        self._accelerator_table_active = True
 
 
     def create_menu_item(self, menu, item_id, plugin):
