@@ -257,7 +257,7 @@ class LocalizeCircle(psysmon.core.plugins.CommandPlugin):
             # Remove existing circles from the view.
             circles_to_delete = [x for x in cur_view.axes.patches if x.get_gid() == self.rid]
             for cur_circle in circles_to_delete:
-                cur_view.axes.patches.remove(cur_circle)
+                cur_circle.remove()
 
             for cur_station_name in epidist.keys():
                 station = self.parent.project.geometry_inventory.get_station(name = cur_station_name)
@@ -278,7 +278,7 @@ class LocalizeCircle(psysmon.core.plugins.CommandPlugin):
             # Remove existing text from the axes.
             text_2_delete = [x for x in cur_view.axes.texts if x.get_gid() == self.rid]
             for cur_text in text_2_delete:
-                cur_view.axes.texts.remove(cur_text)
+                cur_text.remove()
             # Add the used velocity to the map.
             cur_view.axes.text(0.98, 0.02, 'circle vp = ' + str(self.pref_manager.get_value('p_velocity')) + ' m/s',
                 ha = 'right', transform = cur_view.axes.transAxes, gid = self.rid)

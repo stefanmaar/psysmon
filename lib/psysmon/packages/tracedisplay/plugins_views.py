@@ -590,22 +590,27 @@ class SeismogramView(psy_view.viewnode.ViewNode):
 
         if annotation_artist:
             annotation_artist = annotation_artist[0]
-            patch_artist = annotation_artist.patch_artist[0]
-            label_artist = annotation_artist.text_artist[0]
-            if patch_artist:
-                polygon = []
-                polygon.append([x_start, 0])
-                polygon.append([x_start, 1])
-                polygon.append([x_end, 1])
-                polygon.append([x_end, 0])
-                polygon.append([x_start, 0])
-                patch_artist.set_xy(polygon)
-            if label_artist:
+            patch_artist = annotation_artist.patch_artist[0] if annotation_artist.patch_artist else None
+            label_artist = annotation_artist.text_artist[0] if annotation_artist.text_artist else None
+            if patch_artist is not None:
+                if isinstance(patch_artist, Rectangle):
+                    patch_artist.set_x(x_start)
+                    patch_artist.set_width(x_end - x_start)
+                else:
+                    polygon = [
+                        [x_start, 0],
+                        [x_start, 1],
+                        [x_end, 1],
+                        [x_end, 0],
+                        [x_start, 0],
+                    ]
+                    patch_artist.set_xy(polygon)
+            if label_artist is not None:
                 ylim = self.axes.get_ylim()
                 label_artist.set_position((x_start, ylim[1]))
         else:
             vspan_artist = self.axes.axvspan(x_start, x_end, **kwargs)
-            if 'label' in iter(kwargs.keys()):
+            if 'label' in kwargs and kwargs['label'] is not None:
                 ylim = self.axes.get_ylim()
                 label_artist = self.axes.text(x = x_start,
                                               y = ylim[1],
@@ -616,7 +621,10 @@ class SeismogramView(psy_view.viewnode.ViewNode):
             annotation_artist = psy_view.plotpanel.AnnotationArtist(mode = 'vspan',
                                                                     parent_rid = parent_rid,
                                                                     key = key)
-            annotation_artist.add_artist([vspan_artist, label_artist])
+            if label_artist is not None:
+                annotation_artist.add_artist([vspan_artist, label_artist])
+            else:
+                annotation_artist.add_artist([vspan_artist, ])
             self.annotation_artists.append(annotation_artist)
 
 
@@ -828,24 +836,27 @@ class DemoView(psy_view.viewnode.ViewNode):
 
         if annotation_artist:
             annotation_artist = annotation_artist[0]
-            line_artist = annotation_artist.line_artist[0]
-            label_artist = annotation_artist.text_artist[0]
-            if line_artist:
+            line_artist = annotation_artist.line_artist[0] if annotation_artist.line_artist else None
+            label_artist = annotation_artist.text_artist[0] if annotation_artist.text_artist else None
+            if line_artist is not None:
                 line_artist.set_xdata([x, x])
-            if label_artist:
+            if label_artist is not None:
                 label_artist.set_position((x, 0))
         else:
             line_artist = self.axes.axvline(x = x, **kwargs)
-            if 'label' in iter(kwargs.keys()):
+            if 'label' in kwargs and kwargs['label'] is not None:
                 ylim = self.axes.get_ylim()
                 label_artist = self.axes.text(x = x, y = 0, s = kwargs['label'])
             else:
                 label_artist = None
 
             annotation_artist = psy_view.plotpanel.AnnotationArtist(mode = 'vline',
-                                                                       parent_rid = parent_rid,
-                                                                       key = key)
-            annotation_artist.add_artist([line_artist, label_artist])
+                                                                    parent_rid = parent_rid,
+                                                                    key = key)
+            if label_artist is not None:
+                annotation_artist.add_artist([line_artist, label_artist])
+            else:
+                annotation_artist.add_artist([line_artist, ])
             self.annotation_artists.append(annotation_artist)
 
 
@@ -859,32 +870,40 @@ class DemoView(psy_view.viewnode.ViewNode):
 
         if annotation_artist:
             annotation_artist = annotation_artist[0]
-            patch_artist = annotation_artist.patch_artist[0]
-            label_artist = annotation_artist.text_artist[0]
-            if patch_artist:
-                polygon = []
-                polygon.append([x_start, 0])
-                polygon.append([x_start, 1])
-                polygon.append([x_end, 1])
-                polygon.append([x_end, 0])
-                polygon.append([x_start, 0])
-                patch_artist.set_xy(polygon)
-            if label_artist:
+            patch_artist = annotation_artist.patch_artist[0] if annotation_artist.patch_artist else None
+            label_artist = annotation_artist.text_artist[0] if annotation_artist.text_artist else None
+            if patch_artist is not None:
+                if isinstance(patch_artist, Rectangle):
+                    patch_artist.set_x(x_start)
+                    patch_artist.set_width(x_end - x_start)
+                else:
+                    polygon = [
+                        [x_start, 0],
+                        [x_start, 1],
+                        [x_end, 1],
+                        [x_end, 0],
+                        [x_start, 0],
+                    ]
+                    patch_artist.set_xy(polygon)
+            if label_artist is not None:
                 ylim = self.axes.get_ylim()
                 label_artist.set_position((x_start, ylim[1]))
         else:
             vspan_artist = self.axes.axvspan(x_start, x_end, **kwargs)
-            if 'label' in iter(kwargs.keys()):
+            if 'label' in kwargs and kwargs['label'] is not None:
                 ylim = self.axes.get_ylim()
                 label_artist = self.axes.text(x = x_start, y = ylim[1],
-                                                  s = kwargs['label'],
-                                                  verticalalignment = 'top')
+                                              s = kwargs['label'],
+                                              verticalalignment = 'top')
             else:
                 label_artist = None
             annotation_artist = psy_view.plotpanel.AnnotationArtist(mode = 'vspan',
-                                                                       parent_rid = parent_rid,
-                                                                       key = key)
-            annotation_artist.add_artist([vspan_artist, label_artist])
+                                                                    parent_rid = parent_rid,
+                                                                    key = key)
+            if label_artist is not None:
+                annotation_artist.add_artist([vspan_artist, label_artist])
+            else:
+                annotation_artist.add_artist([vspan_artist, ])
             self.annotation_artists.append(annotation_artist)
 
 
@@ -1618,24 +1637,27 @@ class ArrayDemoView(psy_view.viewnode.ViewNode):
 
         if annotation_artist:
             annotation_artist = annotation_artist[0]
-            line_artist = annotation_artist.line_artist[0]
-            label_artist = annotation_artist.text_artist[0]
-            if line_artist:
+            line_artist = annotation_artist.line_artist[0] if annotation_artist.line_artist else None
+            label_artist = annotation_artist.text_artist[0] if annotation_artist.text_artist else None
+            if line_artist is not None:
                 line_artist.set_xdata([x, x])
-            if label_artist:
+            if label_artist is not None:
                 label_artist.set_position((x, 0))
         else:
             line_artist = self.axes.axvline(x = x, **kwargs)
-            if 'label' in iter(kwargs.keys()):
+            if 'label' in kwargs and kwargs['label'] is not None:
                 ylim = self.axes.get_ylim()
                 label_artist = self.axes.text(x = x, y = 0, s = kwargs['label'])
             else:
                 label_artist = None
 
             annotation_artist = psy_view.plotpanel.AnnotationArtist(mode = 'vline',
-                                                                       parent_rid = parent_rid,
-                                                                       key = key)
-            annotation_artist.add_artist([line_artist, label_artist])
+                                                                    parent_rid = parent_rid,
+                                                                    key = key)
+            if label_artist is not None:
+                annotation_artist.add_artist([line_artist, label_artist])
+            else:
+                annotation_artist.add_artist([line_artist, ])
             self.annotation_artists.append(annotation_artist)
 
 
@@ -1649,30 +1671,38 @@ class ArrayDemoView(psy_view.viewnode.ViewNode):
 
         if annotation_artist:
             annotation_artist = annotation_artist[0]
-            patch_artist = annotation_artist.patch_artist[0]
-            label_artist = annotation_artist.text_artist[0]
-            if patch_artist:
-                polygon = []
-                polygon.append([x_start, 0])
-                polygon.append([x_start, 1])
-                polygon.append([x_end, 1])
-                polygon.append([x_end, 0])
-                polygon.append([x_start, 0])
-                patch_artist.set_xy(polygon)
-            if label_artist:
+            patch_artist = annotation_artist.patch_artist[0] if annotation_artist.patch_artist else None
+            label_artist = annotation_artist.text_artist[0] if annotation_artist.text_artist else None
+            if patch_artist is not None:
+                if isinstance(patch_artist, Rectangle):
+                    patch_artist.set_x(x_start)
+                    patch_artist.set_width(x_end - x_start)
+                else:
+                    polygon = [
+                        [x_start, 0],
+                        [x_start, 1],
+                        [x_end, 1],
+                        [x_end, 0],
+                        [x_start, 0],
+                    ]
+                    patch_artist.set_xy(polygon)
+            if label_artist is not None:
                 ylim = self.axes.get_ylim()
                 label_artist.set_position((x_start, ylim[1]))
         else:
             vspan_artist = self.axes.axvspan(x_start, x_end, **kwargs)
-            if 'label' in iter(kwargs.keys()):
+            if 'label' in kwargs and kwargs['label'] is not None:
                 ylim = self.axes.get_ylim()
                 label_artist = self.axes.text(x = x_start, y = ylim[1],
-                                                  s = kwargs['label'],
-                                                  verticalalignment = 'top')
+                                              s = kwargs['label'],
+                                              verticalalignment = 'top')
             else:
                 label_artist = None
             annotation_artist = psy_view.plotpanel.AnnotationArtist(mode = 'vspan',
-                                                                       parent_rid = parent_rid,
-                                                                       key = key)
-            annotation_artist.add_artist([vspan_artist, label_artist])
+                                                                    parent_rid = parent_rid,
+                                                                    key = key)
+            if label_artist is not None:
+                annotation_artist.add_artist([vspan_artist, label_artist])
+            else:
+                annotation_artist.add_artist([vspan_artist, ])
             self.annotation_artists.append(annotation_artist)
