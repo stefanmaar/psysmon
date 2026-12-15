@@ -366,12 +366,12 @@ class ParticleMotionFrame(wx.Frame):
         '''
         for cur_key, cur_axes in self.axes.items():
             if self.lines[cur_key] is not None:
-                cur_axes.lines.remove(self.lines[cur_key])
+                self.lines[cur_key].remove()
                 del self.lines[cur_key]
                 self.lines[cur_key] = None
 
             if self.start_markers[cur_key] is not None:
-                cur_axes.lines.remove(self.start_markers[cur_key])
+                self.start_markers[cur_key].remove()
                 del self.start_markers[cur_key]
                 self.start_markers[cur_key] = None
 
@@ -421,7 +421,7 @@ class ParticleMotionFrame(wx.Frame):
         '''
         '''
         if self.feature_text is not None:
-            self.axes['xz'].texts.remove(self.feature_text)
+            self.feature_text.remove()
 
 
         azimuth = np.rad2deg(features['azimuth'])

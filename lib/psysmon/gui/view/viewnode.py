@@ -199,13 +199,16 @@ class ViewNode(wx.Panel):
                                                        key = key)
         for cur_artist in artists_to_remove:
             for cur_line_artist in cur_artist.line_artist:
-                cur_line_artist.remove()
+                if cur_line_artist.axes is not None:
+                    cur_line_artist.remove()
 
             for cur_patch_artist in cur_artist.patch_artist:
-                self.axes.patches.remove(cur_patch_artist)
+                if cur_patch_artist.axes is not None:
+                    cur_patch_artist.remove()
 
             for cur_text_artist in cur_artist.text_artist:
-                self.axes.texts.remove(cur_text_artist)
+                if cur_text_artist.axes is not None:
+                    cur_text_artist.remove()
 
             self.annotation_artists.remove(cur_artist)
 

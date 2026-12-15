@@ -1,0 +1,156 @@
+26-11-06 08:18:31 - py.warnings._showwarnmsg - 115706 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:31 - py.warnings._showwarnmsg - 115706 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:31 - py.warnings._showwarnmsg - 115707 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:31 - py.warnings._showwarnmsg - 115707 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:31 - py.warnings._showwarnmsg - 115708 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:31 - py.warnings._showwarnmsg - 115708 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:32 - py.warnings._showwarnmsg - 115709 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:32 - py.warnings._showwarnmsg - 115709 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:32 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/db/corr_hdf5.py:423: UserWarning: Opening Correlation Databases without providing a correlation options dictionary is only allowed in read only mode.
+Setting mode read only `r`....
+  warnings.warn(
+
+26-11-06 08:18:32 - psysmon_seismic.seismic_spatial.SeismicSpatialNode.execute - 115522 - ERROR: SeismicSpatialNode: Coordinate system 'EPSG:4326' is a geographic CRS measured in degrees. SeisMIC Spatial 2D sensitivity kernel inversion strictly requires a projected metric CRS (measured in meters), such as 'EPSG:3995' (Arctic Polar Stereographic) or 'EPSG:32627' (UTM Zone 27N). Execution stopped.
+26-11-06 08:18:32 - psysmon_seismic.seismic_spatial.SeismicSpatialNode.execute - 115522 - ERROR: SeismicSpatialNode: Invalid EPSG specification 'INVALID:9999': Invalid projection: INVALID:9999: (Internal Proj Error: proj_create: crs not found: INVALID:9999) Execution stopped.
+26-11-06 08:18:32 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:32 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:32 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1605: UserWarning: No station coordinates provided.
+  warnings.warn("No station coordinates provided.")
+
+26-11-06 08:18:32 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/correlate.py:1388: UserWarning: Method autoComponents found no combinations.
+  warn("Method %s found no combinations." % method, UserWarning)
+
+26-11-06 08:18:38 - py.warnings._showwarnmsg - 115522 - WARNING: /usr/lib/python3.13/multiprocessing/popen_fork.py:67: DeprecationWarning: This process (pid=115522) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+
+26-11-06 08:18:38 - py.warnings._showwarnmsg - 115832 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:38 - py.warnings._showwarnmsg - 115832 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:38 - py.warnings._showwarnmsg - 115832 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1605: UserWarning: No station coordinates provided.
+  warnings.warn("No station coordinates provided.")
+
+26-11-06 08:18:38 - py.warnings._showwarnmsg - 115833 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:38 - py.warnings._showwarnmsg - 115833 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:39 - py.warnings._showwarnmsg - 115833 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1605: UserWarning: No station coordinates provided.
+  warnings.warn("No station coordinates provided.")
+
+26-11-06 08:18:39 - py.warnings._showwarnmsg - 115834 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:39 - py.warnings._showwarnmsg - 115834 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:39 - py.warnings._showwarnmsg - 115834 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1605: UserWarning: No station coordinates provided.
+  warnings.warn("No station coordinates provided.")
+
+26-11-06 08:18:39 - py.warnings._showwarnmsg - 115835 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:39 - py.warnings._showwarnmsg - 115835 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:39 - py.warnings._showwarnmsg - 115835 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1605: UserWarning: No station coordinates provided.
+  warnings.warn("No station coordinates provided.")
+
+26-11-06 08:18:40 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/db/corr_hdf5.py:260: UserWarning: Correlation start is not a valid UTCDateTime object. Set to *
+  warnings.warn(
+
+26-11-06 08:18:40 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/db/corr_hdf5.py:270: UserWarning: Correlation end is not a valid UTCDateTime object. Set to *
+  warnings.warn(
+
+26-11-06 08:18:44 - py.warnings._showwarnmsg - 115900 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:44 - py.warnings._showwarnmsg - 115900 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:44 - py.warnings._showwarnmsg - 115900 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1605: UserWarning: No station coordinates provided.
+  warnings.warn("No station coordinates provided.")
+
+26-11-06 08:18:44 - py.warnings._showwarnmsg - 115901 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:44 - py.warnings._showwarnmsg - 115901 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:44 - py.warnings._showwarnmsg - 115901 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1605: UserWarning: No station coordinates provided.
+  warnings.warn("No station coordinates provided.")
+
+26-11-06 08:18:44 - py.warnings._showwarnmsg - 115902 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:44 - py.warnings._showwarnmsg - 115902 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:45 - py.warnings._showwarnmsg - 115902 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1605: UserWarning: No station coordinates provided.
+  warnings.warn("No station coordinates provided.")
+
+26-11-06 08:18:45 - py.warnings._showwarnmsg - 115903 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/util/decorator.py:298: ObsPyDeprecationWarning: Stream.attach_response() is deprecated and will be removed in a future release. Pass metadata via the `inventory` argument of remove_response() instead.
+  return func(*args, **kwargs)
+
+26-11-06 08:18:45 - py.warnings._showwarnmsg - 115903 - WARNING: /home/db/Software/psysmon/lib/python3.13/site-packages/obspy/core/stream.py:3226: UserWarning: No matching response information found.
+  warnings.warn(str(e))
+
+26-11-06 08:18:45 - py.warnings._showwarnmsg - 115903 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1605: UserWarning: No station coordinates provided.
+  warnings.warn("No station coordinates provided.")
+
+26-11-06 08:18:50 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1769: UserWarning: No information about stla in header.
+  warnings.warn(f'No information about {key} in header.')
+
+26-11-06 08:18:50 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1769: UserWarning: No information about stlo in header.
+  warnings.warn(f'No information about {key} in header.')
+
+26-11-06 08:18:50 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1769: UserWarning: No information about stel in header.
+  warnings.warn(f'No information about {key} in header.')
+
+26-11-06 08:18:50 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1769: UserWarning: No information about evla in header.
+  warnings.warn(f'No information about {key} in header.')
+
+26-11-06 08:18:50 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1769: UserWarning: No information about evlo in header.
+  warnings.warn(f'No information about {key} in header.')
+
+26-11-06 08:18:50 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1769: UserWarning: No information about evel in header.
+  warnings.warn(f'No information about {key} in header.')
+
+26-11-06 08:18:50 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1769: UserWarning: No information about dist in header.
+  warnings.warn(f'No information about {key} in header.')
+
+26-11-06 08:18:50 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1769: UserWarning: No information about az in header.
+  warnings.warn(f'No information about {key} in header.')
+
+26-11-06 08:18:50 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/correlate/stream.py:1769: UserWarning: No information about baz in header.
+  warnings.warn(f'No information about {key} in header.')
+
+26-11-06 08:18:50 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/psysmon/psysmon_seismic/seismic_monitor.py:92: RuntimeWarning: invalid value encountered in divide
+  tmp = dprod / den
+
+26-11-06 08:18:52 - py.warnings._showwarnmsg - 115522 - WARNING: /home/db/Software/SeisMIC/src/seismic/plot/plot_multidv.py:99: RuntimeWarning: All-NaN slice encountered
+  mean = np.nanmedian(vals, axis=0)
+

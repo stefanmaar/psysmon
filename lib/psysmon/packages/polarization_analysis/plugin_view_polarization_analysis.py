@@ -231,7 +231,7 @@ class PolarizationAnalysisView(psy_view.viewnode.ViewNode):
         axes_limits = [(0, np.pi/2.), (-np.pi/2., np.pi/2.), (0 ,1), (0, 1)]
         for k, cur_feature_name in enumerate(plot_features):
             if cur_feature_name in iter(self.lines.keys()):
-                self.axes[k].collections.remove(self.lines[cur_feature_name])
+                self.lines[cur_feature_name].remove()
             cur_data = features[cur_feature_name]
             self.lines[cur_feature_name] = self.axes[k].fill_between(x = time_array,
                                                                      y1 = cur_data,

@@ -169,7 +169,7 @@ class LocalizeTdoa(psysmon.core.plugins.CommandPlugin):
             for cur_view in map_view:
                 hyp_to_delete = [x for x in cur_view.axes.lines if x.get_gid() == self.rid]
                 for cur_hyp in hyp_to_delete:
-                    cur_view.axes.lines.remove(cur_hyp)
+                    cur_hyp.remove()
 
             # Compute the epidistances.
             self.run_tdoa(event_id, pick_catalog, phases)
@@ -194,7 +194,7 @@ class LocalizeTdoa(psysmon.core.plugins.CommandPlugin):
             # Remove existing hyperbolas from the view.
             hyperbola_to_delete = [x for x in cur_view.axes.lines if x.get_gid() == self.rid]
             for cur_circle in hyperbola_to_delete:
-                cur_view.axes.lines.remove(cur_circle)
+                cur_circle.remove()
 
         # Get the stations for which to compute the epidistances.
         if not stations:
